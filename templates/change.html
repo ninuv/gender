@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: inherit;
+        }
+        html{
+            height: 100%;
+            box-sizing: border-box;
+        }
+        body{
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+    </style>
+    <title>Change Gender</title>
+</head>
+<body>
+    <form method="POST">
+        <a style="position: absolute; top: 0; left:10;" href="{{ url_for('visits') }}">trackers</a>
+        <h2>Change Gender</h2>
+        <input placeholder="name" value="{{ user.current_name }}" name="name">
+        <input placeholder="german pronouns (capital initials)" value="{{ user.current_german_pronouns }}" name="german_pronouns">
+        <input placeholder="english pronouns (capital initials)" value="{{ user.current_english_pronouns }}" name="english_pronouns">
+        <input placeholder="gender (capital initials)" value="{{ user.current_gender }}" name="gender">
+        <button type="submit">Save</button>
+    </form>
+</body>
+</html>

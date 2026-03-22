@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+    :root{
+        --background-color: white;
+    }
+    * {
+        box-sizing: inherit;
+    }
+    html{
+        height: 100%;
+        box-sizing: border-box;
+    }
+    body{
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+
+    .login-link{
+        position: absolute;
+        top: 0;
+        left: 0;
+        color: var(--background-color);
+    }
+    </style>
+    <title>My Gender</title>
+</head>
+<body>
+    <a class="login-link" href="{{ url_for('login') }}">login</a>
+    <h2>My Name: {{ user.current_name }}</h2>
+    <h2>My Gender: {{ user.current_gender }}</h2>
+    <h2>German Pronouns: {{ user.current_german_pronouns }}</h2>
+    <h2>English Pronouns: {{ user.current_english_pronouns }}</h2>
+</body>
+</html>
